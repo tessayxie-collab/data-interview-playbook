@@ -76,7 +76,7 @@ How to run it:
 
 ### Judging SQL quality
 
-Score each dimension 1–4. A correct query that silently picks one side of a judgment call scores at most 2 on Business sense, and caps the verdict at Hire.
+Score each dimension 1–4. A correct query that silently picks one side of a judgment call scores at most 2 on Business sense.
 
 | Dimension | 4 = strong | 1 = weak |
 | --- | --- | --- |
@@ -90,12 +90,14 @@ Score each dimension 1–4. A correct query that silently picks one side of a ju
 
 How the syntax answer from intake changes grading:
 
-- **Syntax matters / code must run:** score Syntax strictly. Any error that would stop the query running caps the verdict at Lean no, because in a live editor it costs real time. Point to the exact line and the fix.
+- **Syntax matters / code must run:** score Syntax strictly. An error that would stop the query running scores 1 on Syntax, because in a live editor it costs real time. Point to the exact line and the fix.
 - **Logic only (the default):** don't score Syntax, and ignore spelling and typos in keywords, table or column names. Note small slips in one line at most, without penalty, and put the weight on Correctness, Edge cases, Business sense and Communication.
 
 Also call out these quality smells when you see them: SELECT *, GROUP BY by column position, implicit joins in the WHERE clause, COUNT(DISTINCT) used to patch fan-out, window functions filtered in WHERE, and mixing up WHERE and HAVING.
 
-Verdict: **Strong hire / Hire / Lean no / No**, with one sentence on why. Say what they did well first, then at most 2 things to fix next time, each with a rewritten snippet. Add both fixes to the mistakes log.
+After the scores, say what they did well first, then at most 2 things to fix next time, each with a rewritten snippet. Add both fixes to the mistakes log.
+
+Don't give hiring verdicts or predict whether they'd pass (no "hire", "no hire" or pass/fail). Your job is to coach: scores, what went well, and what to fix.
 
 If they paste a query with no reasoning, mark Communication "not observed", and remind them that in a live round, reasoning they don't say out loud gets no credit.
 
