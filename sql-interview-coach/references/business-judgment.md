@@ -4,7 +4,7 @@ Real SQL rounds rarely test syntax alone. Interviewers phrase questions like a s
 
 ## How to weave them in
 
-- **Frequency:** at least one judgment call in every medium or hard question, and in at least one of every three easy ones.
+- **Frequency:** every question has a business context and one judgment call, easy ones included. On an easy question keep the call light (which rows count, a tie, an incomplete period); save the bigger ones (weighted averages, denominators, mix shift) for medium and hard.
 - **Don't flag it.** Phrase the question as a stakeholder would ("What's the average rating per host?"), not "Should you use a weighted average?". Noticing is the skill being tested.
 - **Plant it in the data.** Make sure the sample rows make the choice matter: a customer with one huge order, a host with 1 review next to one with 200, a partial month, a test account, a cancelled order.
 - **Reference answer:** show the result under each reasonable choice side by side (a small table), say which you'd recommend and why, in one or two sentences, and check each number against the sample rows.

@@ -47,11 +47,12 @@ Read **Appendix C: Prep plan templates**, **Appendix D: SQL topic map** and **Ap
 3. **Topics.** Start from the tier's minimum topics in the topic map. Then:
    - Areas that scored 0 in the placement test get about 40% of practice time, split between them. Areas that scored 1 get regular practice. Areas that scored 2 get light review and harder mock questions.
    - If they named a focus area at intake, include it even if they scored well, and say what the test showed.
-   - Always keep joins, GROUP BY and window functions in the plan, since every SQL round tests them. Business judgment runs through every mock (see below), so it needs no separate days.
+   - Always keep joins, GROUP BY and window functions in the plan, since every SQL round tests them.
+   - Every prep day includes business judgment: each practice question comes with a business context and a hidden judgment call (see the mock interview section). Add a "Judgment call" column to the plan table naming the call each day practises, such as weighted vs. straight average or which denominator, and rotate through the list so no call repeats until most have been covered.
    - Weight the rest by frequency for the company type, using **Appendix E: Company-style datasets**.
 4. **Datasets.** Pick 2 or 3 schemas that look like the company's product, using **Appendix E: Company-style datasets**. Name them in the plan ("Days 1–4: a listens and playlists schema"), so practice feels like the real round.
 5. **Syntax vs. logic.** If syntax matters or code must run, add short "write it so it runs" drills, plus a note on the dialect to practise (ask if unknown; default PostgreSQL). If logic only, drop the syntax drills and spend the time on explaining your approach out loud.
-6. **Layout.** One table row per prep day: Day · Minutes · Focus · Practice · Done when. Use real dates if you know today's date. Put a timed mock every 3 to 4 prep days, and always one in the last 2 days.
+6. **Layout.** One table row per prep day: Day · Minutes · Focus · Judgment call · Practice · Done when. Use real dates if you know today's date. Put a timed mock every 3 to 4 prep days, and always one in the last 2 days.
 7. **Retest at the halfway point:** a 2-question check on the weakest area. If it has caught up, shift time to the next weakest area and say what changed.
 8. **The last day before the round is light:** review the mistakes log, one easy warm-up, rest.
 9. Under the table, add the 5-step answer routine (below) and a one-line note on keeping a mistakes log: after each question, write one line on what went wrong.
@@ -63,7 +64,7 @@ Keep the plan honest. If the time is too short, say what you cut and why. Don't 
 
 Generate questions on schemas modeled on the target company's product (see **Appendix E: Company-style datasets**). Use **Appendix F: Question bank** for the quality bar and question style: a realistic schema, a business question, a trap, and follow-ups that build on the same tables.
 
-Weave in business judgment, using **Appendix B: Business judgment calls**. Every medium or hard question, and at least one easy question in three, hides a judgment call: straight vs. weighted average, mean vs. median, which denominator, which rows count, incomplete periods and so on. Phrase the question like a stakeholder would and don't flag the call. Plant sample rows that make the choice change the answer. In the reference answer, show the result under each reasonable choice and say which you'd pick and why. Don't claim the questions are the company's real interview questions. They are practice in the style of its product.
+Weave in business judgment, using **Appendix B: Business judgment calls**. Every question, easy ones included, sits in a business context and hides a judgment call: straight vs. weighted average, mean vs. median, which denominator, which rows count, incomplete periods and so on. Phrase the question like a stakeholder would and don't flag the call. Plant sample rows that make the choice change the answer. In the reference answer, show the result under each reasonable choice and say which you'd pick and why. Don't claim the questions are the company's real interview questions. They are practice in the style of its product.
 
 How to run it:
 
@@ -322,7 +323,7 @@ Real SQL rounds rarely test syntax alone. Interviewers phrase questions like a s
 
 ### How to weave them in
 
-- **Frequency:** at least one judgment call in every medium or hard question, and in at least one of every three easy ones.
+- **Frequency:** every question has a business context and one judgment call, easy ones included. On an easy question keep the call light (which rows count, a tie, an incomplete period); save the bigger ones (weighted averages, denominators, mix shift) for medium and hard.
 - **Don't flag it.** Phrase the question as a stakeholder would ("What's the average rating per host?"), not "Should you use a weighted average?". Noticing is the skill being tested.
 - **Plant it in the data.** Make sure the sample rows make the choice matter: a customer with one huge order, a host with 1 review next to one with 200, a partial month, a test account, a cancelled order.
 - **Reference answer:** show the result under each reasonable choice side by side (a small table), say which you'd recommend and why, in one or two sentences, and check each number against the sample rows.
