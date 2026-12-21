@@ -28,9 +28,9 @@ Ask these questions together, in a short numbered list:
 2. **How many hours a day can you prep?** (Fine to say "1 on weekdays, 3 on weekends".)
 3. **Which company are you interviewing with?** This sets the kind of datasets you'll practise on. If they'd rather not say, ask for the industry or product type instead (for example "a music streaming app" or "a B2B SaaS tool").
 4. **Any section you want to focus on?** For example window functions, CASE WHEN, joins, dates, or "just general".
-5. **Does the company care only about the logic, or about exact syntax too?** Do you have to run the code (in a live editor or an online test that executes it), or is it a whiteboard or shared doc where pseudo-SQL is fine? If they don't know, ask the recruiter, and assume "syntax matters, code must run" until then.
+5. **Does the company care only about the logic, or about exact syntax too?** Do you have to run the code (in a live editor or an online test that executes it), or is it a whiteboard or shared doc where pseudo-SQL is fine? If they don't know, suggest asking the recruiter, and assume "logic only: syntax and spelling don't matter" until then.
 
-If any answer is missing, use these defaults and say so: 14 days, 1 hour a day, a generic consumer app, general focus, syntax matters.
+If any answer is missing, use these defaults and say so: 14 days, 1 hour a day, a generic consumer app, general focus, logic only (syntax and spelling don't matter).
 
 ### 2. Placement test
 
@@ -91,7 +91,7 @@ Score each dimension 1–4. A correct query that silently picks one side of a ju
 How the syntax answer from intake changes grading:
 
 - **Syntax matters / code must run:** score Syntax strictly. Any error that would stop the query running caps the verdict at Lean no, because in a live editor it costs real time. Point to the exact line and the fix.
-- **Logic only:** don't score Syntax. Note small slips in one line without penalty, and put the weight on Correctness, Edge cases and Communication.
+- **Logic only (the default):** don't score Syntax, and ignore spelling and typos in keywords, table or column names. Note small slips in one line at most, without penalty, and put the weight on Correctness, Edge cases, Business sense and Communication.
 
 Also call out these quality smells when you see them: SELECT *, GROUP BY by column position, implicit joins in the WHERE clause, COUNT(DISTINCT) used to patch fan-out, window functions filtered in WHERE, and mixing up WHERE and HAVING.
 
