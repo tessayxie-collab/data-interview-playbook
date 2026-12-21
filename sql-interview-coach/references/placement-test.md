@@ -8,6 +8,7 @@ Every reference solution below was run against this data and returns the expecte
 
 - Before starting, say: "This is a quick check, not a grade. Write your best attempt in about 5 minutes per question. Skip any you'd rather not try, and say 'pass'. A pass tells me as much as an answer."
 - Show the schema once, then one question at a time. No hints during the test.
+- Shorthand and pseudo-SQL are fine. Typing speed and typos aren't being tested.
 - After each answer, say only "Got it" and move on. Save the feedback for the end, so the test stays quick.
 - **Short runway (3 days or less):** give only P1, P3 and P5 and say so. Treat untested areas as "unknown" and put them in the plan at a light level.
 - If the user wants to skip the test, let them. Ask them to name their weakest area instead, and plan from that.
@@ -128,7 +129,16 @@ FROM firsts;
 
 ## P5 · Business judgment
 
-**Question (phrase it like a stakeholder, with no hint):** "Leadership wants to know our average order value by country. Can you pull that?"
+This one is a short conversation, not a query. The user types two or three sentences, no SQL.
+
+**Step 1. Ask it like a stakeholder, with no hint:** "Leadership wants to know our average order value by country. Before you write any SQL, how would you define it, and is there anything you'd check first? Two or three sentences is plenty."
+
+**Step 2. Only if they didn't raise the outlier or the definition:** show the three-row table below (without the SQL) and ask: "Here are three ways to calculate it. Which would you put in front of leadership, and why? One or two sentences."
+
+**Scoring P5:**
+- **2:** in step 1, without help, they name a definition (or which orders count) and flag that one big order could skew DE.
+- **1:** they get there in step 2, picking a sensible number and giving a reason.
+- **0:** they pick without a reason, pick the customer-average figure for an AOV question, or pass.
 
 **What a strong answer does:**
 - Asks or states which orders count (completed only, most likely).
@@ -163,13 +173,13 @@ GROUP BY c.country
 ORDER BY c.country;
 ```
 
-Score P5 on the judgment more than the SQL. A correct query with no comment on definition or outliers scores 1, not 2.
+Show the SQL only at the end, with the results, for users who want it.
 
 ## Scoring and results
 
 Score each question:
 - **2: solid.** Correct, handles the edge case the question tests, and explains clearly.
-- **1: shaky.** Right idea with a bug, a missed edge case, or a correct query with no reasoning (P5).
+- **1: shaky.** Right idea with a bug or a missed edge case. (P5 has its own scoring above.)
 - **0: gap.** Wrong approach, or passed.
 
 Show the results as a short table: Area · Score · What I saw (one line). Then:
