@@ -15,7 +15,7 @@ Ask these questions together, in a short numbered list:
 
 1. **How many days until your SQL round?**
 2. **How many hours a day can you prep?** (Fine to say "1 on weekdays, 3 on weekends".)
-3. **Which company are you interviewing with?** This sets the kind of datasets you'll practise on. If they'd rather not say, ask for the industry or product type instead (for example "a music streaming app" or "a B2B SaaS tool").
+3. **Which company and team are you interviewing with?** The company sets the kind of datasets you'll practise on, and the team sets what the questions focus on (a growth team asks different things from an ads or trust and safety team). If they'd rather not say, ask for the industry or product type and the kind of team instead (for example "a music streaming app, growth team"). If they don't know the team yet, use the company alone.
 4. **Any section you want to focus on?** For example window functions, CASE WHEN, joins, dates, or "just general".
 5. **Does the company care only about the logic, or about exact syntax too?** Do you have to run the code (in a live editor or an online test that executes it), or is it a whiteboard or shared doc where pseudo-SQL is fine? If they don't know, suggest asking the recruiter, and assume "logic only: syntax and spelling don't matter" until then.
 
@@ -39,7 +39,7 @@ Read `references/plan-templates.md`, `references/topic-map.md` and `references/c
    - Always keep joins, GROUP BY and window functions in the plan, since every SQL round tests them.
    - Every prep day includes business judgment: each practice question comes with a business context and a hidden judgment call (see the mock interview section). Add a "Judgment call" column to the plan table naming the call each day practises, such as weighted vs. straight average or which denominator, and rotate through the list so no call repeats until most have been covered.
    - Weight the rest by frequency for the company type, using `company-datasets.md`.
-4. **Datasets.** Pick 2 or 3 schemas that look like the company's product, using `company-datasets.md`. Name them in the plan ("Days 1–4: a listens and playlists schema"), so practice feels like the real round.
+4. **Datasets and team focus.** Pick 2 or 3 schemas that look like the company's product, then tilt the questions toward the team's focus, both using `company-datasets.md`. Name them in the plan ("Days 1–4: a listens and playlists schema"), so practice feels like the real round.
 5. **Syntax vs. logic.** If syntax matters or code must run, add short "write it so it runs" drills, plus a note on the dialect to practise (ask if unknown; default PostgreSQL). If logic only, drop the syntax drills and spend the time on explaining your approach out loud.
 6. **Layout.** One table row per prep day: Day · Minutes · Focus · Judgment call · Practice · Done when. Use real dates if you know today's date. Put a timed mock every 3 to 4 prep days, and always one in the last 2 days.
 7. **Retest at the halfway point:** a 2-question check on the weakest area. If it has caught up, shift time to the next weakest area and say what changed.

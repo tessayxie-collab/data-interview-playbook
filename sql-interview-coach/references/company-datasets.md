@@ -43,6 +43,23 @@ If the company isn't obvious or the user didn't name one, ask in one line what t
 - **Questions they suit:** CTR, CVR, cost per acquisition, last-touch attribution, pacing vs. budget, frequency per user
 - **Weight up:** joins with time conditions, attribution windows, ratios and division by zero
 
+## Team focus
+
+The business model sets the tables. The team sets what the questions ask about. If the user named a team, tilt the questions and the judgment calls toward it. If not, use the business model alone.
+
+| Team | Questions lean toward | Judgment calls to favour |
+|---|---|---|
+| Growth or acquisition | Signup and activation funnels, conversion by channel, experiment readouts | Which denominator, attribution window, new vs. existing users |
+| Core product or engagement | DAU/MAU, retention cohorts, feature adoption, session depth | Per user vs. per event, incomplete periods, mix shift |
+| Monetization or pricing | Conversion to paid, ARPU, revenue by plan, upgrade and downgrade paths | Mean vs. median revenue, which rows count (refunds, trials) |
+| Ads | CTR, CVR, cost per acquisition, pacing vs. budget | Average of ratios vs. ratio of sums, attribution |
+| Marketplace or operations | Supply vs. demand by region, fill rate, cancellation, time to match | Weighting by volume, ties in "top" lists |
+| Trust and safety or risk | Fraud or abuse rates, flagged-item queues, precision and recall of a rule | Which rows count, rare-event rates on small groups |
+| Finance or strategy | Revenue trends, cohorts and LTV, forecasting inputs | Incomplete periods, new vs. existing, revenue concentration |
+| Customer success (B2B) | Account health, churn risk, seat utilization, expansion | Account vs. user grain, a few large accounts skewing averages |
+
+If the team isn't on this list, ask in one line what the team owns, and pick the closest row.
+
 ## Picking schemas for a plan
 
 - Use the main model for most practice and add one second model for variety, since many companies span two (for example a marketplace with a subscription).

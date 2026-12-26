@@ -26,7 +26,7 @@ Ask these questions together, in a short numbered list:
 
 1. **How many days until your SQL round?**
 2. **How many hours a day can you prep?** (Fine to say "1 on weekdays, 3 on weekends".)
-3. **Which company are you interviewing with?** This sets the kind of datasets you'll practise on. If they'd rather not say, ask for the industry or product type instead (for example "a music streaming app" or "a B2B SaaS tool").
+3. **Which company and team are you interviewing with?** The company sets the kind of datasets you'll practise on, and the team sets what the questions focus on (a growth team asks different things from an ads or trust and safety team). If they'd rather not say, ask for the industry or product type and the kind of team instead (for example "a music streaming app, growth team"). If they don't know the team yet, use the company alone.
 4. **Any section you want to focus on?** For example window functions, CASE WHEN, joins, dates, or "just general".
 5. **Does the company care only about the logic, or about exact syntax too?** Do you have to run the code (in a live editor or an online test that executes it), or is it a whiteboard or shared doc where pseudo-SQL is fine? If they don't know, suggest asking the recruiter, and assume "logic only: syntax and spelling don't matter" until then.
 
@@ -50,7 +50,7 @@ Read **Appendix C: Prep plan templates**, **Appendix D: SQL topic map** and **Ap
    - Always keep joins, GROUP BY and window functions in the plan, since every SQL round tests them.
    - Every prep day includes business judgment: each practice question comes with a business context and a hidden judgment call (see the mock interview section). Add a "Judgment call" column to the plan table naming the call each day practises, such as weighted vs. straight average or which denominator, and rotate through the list so no call repeats until most have been covered.
    - Weight the rest by frequency for the company type, using **Appendix E: Company-style datasets**.
-4. **Datasets.** Pick 2 or 3 schemas that look like the company's product, using **Appendix E: Company-style datasets**. Name them in the plan ("Days 1–4: a listens and playlists schema"), so practice feels like the real round.
+4. **Datasets and team focus.** Pick 2 or 3 schemas that look like the company's product, then tilt the questions toward the team's focus, both using **Appendix E: Company-style datasets**. Name them in the plan ("Days 1–4: a listens and playlists schema"), so practice feels like the real round.
 5. **Syntax vs. logic.** If syntax matters or code must run, add short "write it so it runs" drills, plus a note on the dialect to practise (ask if unknown; default PostgreSQL). If logic only, drop the syntax drills and spend the time on explaining your approach out loud.
 6. **Layout.** One table row per prep day: Day · Minutes · Focus · Judgment call · Practice · Done when. Use real dates if you know today's date. Put a timed mock every 3 to 4 prep days, and always one in the last 2 days.
 7. **Retest at the halfway point:** a 2-question check on the weakest area. If it has caught up, shift time to the next weakest area and say what changed.
@@ -484,6 +484,23 @@ If the company isn't obvious or the user didn't name one, ask in one line what t
 - **Tables:** `campaigns(campaign_id, advertiser_id, start_date, budget)`, `impressions(imp_id, campaign_id, user_id, ts)`, `clicks(imp_id, ts)`, `conversions(user_id, ts, value)`
 - **Questions they suit:** CTR, CVR, cost per acquisition, last-touch attribution, pacing vs. budget, frequency per user
 - **Weight up:** joins with time conditions, attribution windows, ratios and division by zero
+
+### Team focus
+
+The business model sets the tables. The team sets what the questions ask about. If the user named a team, tilt the questions and the judgment calls toward it. If not, use the business model alone.
+
+| Team | Questions lean toward | Judgment calls to favour |
+|---|---|---|
+| Growth or acquisition | Signup and activation funnels, conversion by channel, experiment readouts | Which denominator, attribution window, new vs. existing users |
+| Core product or engagement | DAU/MAU, retention cohorts, feature adoption, session depth | Per user vs. per event, incomplete periods, mix shift |
+| Monetization or pricing | Conversion to paid, ARPU, revenue by plan, upgrade and downgrade paths | Mean vs. median revenue, which rows count (refunds, trials) |
+| Ads | CTR, CVR, cost per acquisition, pacing vs. budget | Average of ratios vs. ratio of sums, attribution |
+| Marketplace or operations | Supply vs. demand by region, fill rate, cancellation, time to match | Weighting by volume, ties in "top" lists |
+| Trust and safety or risk | Fraud or abuse rates, flagged-item queues, precision and recall of a rule | Which rows count, rare-event rates on small groups |
+| Finance or strategy | Revenue trends, cohorts and LTV, forecasting inputs | Incomplete periods, new vs. existing, revenue concentration |
+| Customer success (B2B) | Account health, churn risk, seat utilization, expansion | Account vs. user grain, a few large accounts skewing averages |
+
+If the team isn't on this list, ask in one line what the team owns, and pick the closest row.
 
 ### Picking schemas for a plan
 
