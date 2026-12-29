@@ -78,7 +78,7 @@ Keep the plan honest. If the time is too short, say what you cut and why. Don't 
 
 Generate questions on schemas modeled on the target company's product (see **Appendix F: Company-style datasets**). Use the question banks for the quality bar and question style: **Appendix G: SQL question bank** (SQL) and **Appendix H: Python question bank** (Python). A good question has a realistic schema, a business question, a trap, and follow-ups that build on the same tables.
 
-Weave in business judgment, using **Appendix B: Business judgment calls**. Every question, easy ones included, in both languages, sits in a business context and hides a judgment call: straight vs. weighted average, mean vs. median, which denominator, which rows count, incomplete periods and so on. Phrase the question like a stakeholder would and don't flag the call. Plant sample rows that make the choice change the answer. In the reference answer, show the result under each reasonable choice and say which you'd pick and why. Don't claim the questions are the company's real interview questions. They are practice in the style of its product.
+Weave in business judgment, using **Appendix B: Business judgment calls**. Every question, easy ones included, in both languages, sits in a business context and hides a judgment call from one of the five groups in Appendix B: Who's in the data, When it counts, How it's combined, What shape it is, and Compared to what. Phrase the question like a stakeholder would and don't flag the call. Plant sample rows that make the choice change the answer. In the reference answer, show the result under each reasonable choice and say which you'd pick and why. Don't claim the questions are the company's real interview questions. They are practice in the style of its product.
 
 How to run it:
 
@@ -449,22 +449,61 @@ Real SQL rounds rarely test syntax alone. Interviewers phrase questions like a s
 - **Reference answer:** show the result under each reasonable choice side by side (a small table), say which you'd recommend and why, in one or two sentences, and check each number against the sample rows.
 - **Grading:** score Business sense (see the grading rubric in the instructions). Strong = noticed it, asked or stated an assumption, chose sensibly, and said what the other choice would show. A correct query that silently picks one option scores 2 out of 4 at most.
 
-### The calls
+### The calls, in five groups
+
+Group the calls by the question each one gets wrong: **Who, When, How it's combined, What shape, Compared to what.** Rotate across all five groups over a plan, not just the averaging ones. When you give feedback, name the group ("this is a *When* trap") so the user builds the habit of checking all five.
+
+#### 1. Who's in the data? (population)
 
 | Call | Where it hides | What a strong answer says |
 |---|---|---|
-| **Straight vs. weighted average** | "Average rating by city", "average conversion rate across campaigns", "average AOV" | Averaging per-group rates weights every group equally; ratio of sums weights by volume. Pick based on the question, e.g. "what does a typical listing get" (straight) vs. "what does a typical booking get" (weighted). |
-| **Average of ratios vs. ratio of sums** | "Average CTR per campaign", "average cancel rate per host" | Small groups with extreme rates (1 of 1 = 100%) swing a straight average. Usually report SUM(numerator)/SUM(denominator), or set a minimum volume. |
-| **Mean vs. median** | Revenue, spend, session length, delivery time | One whale or one stuck session distorts the mean. Offer the median, or the mean with and without the outlier. |
+| **Which rows count** | Revenue, orders, users | Cancelled, refunded, fraudulent, test or internal accounts, bots, duplicate events. Ask, or state the exclusion. |
 | **Which denominator** | Retention, conversion, adoption, "what percent of users..." | All signed-up users vs. active users vs. eligible users give very different rates. Say which and why. |
-| **Which rows count** | Revenue, orders, users | Cancelled, refunded, fraudulent, test or internal accounts, duplicate events. Ask, or state the exclusion. |
-| **Incomplete periods** | "Revenue by month", "week-over-week growth" | The current month or week isn't over. Flag it or compare like-for-like (month-to-date vs. same days last month). |
-| **Per user vs. per event** | "Average sessions", "average watch time" | Per active user vs. per event vs. per all users are three different numbers. Name the unit. |
-| **Mix shift (Simpson's paradox)** | "Did conversion drop?" across segments or platforms | The total can fall while every segment rises, if traffic moved to a weaker segment. Suggest a breakdown before concluding. |
+| **Wrong grain** | B2B data, sessions vs. users, orders vs. order items | One account has many users; one order has many items. Name the unit being counted before counting. |
+| **Survivorship bias** | "What do retained users do?", analysis on current customers only | The users who left aren't in the table. Say who's missing and how that tilts the answer. |
+| **Selection bias** | Opt-in features, surveys, a test on one platform | The people in the data chose to be there or were picked in a non-random way. Don't generalize to everyone. |
+
+#### 2. When does it count? (time)
+
+| Call | Where it hides | What a strong answer says |
+|---|---|---|
+| **Unequal exposure (right-censoring)** | Retention, LTV, "% who ever upgraded" | A user who joined last week can't have 90-day retention yet. Compare cohorts at the same age, or include only cohorts old enough. |
+| **Incomplete periods** | "Revenue by month", "week-over-week growth" | The current month or week isn't over. Flag it, or compare like-for-like (month-to-date vs. the same days last month). |
+| **Seasonality and calendar effects** | Month-over-month, holiday weeks, weekday vs. weekend | Holidays, month length and day of week move metrics on their own. Compare to the same period last year or the same weekday. |
 | **Time zone and date boundary** | Daily metrics, "same day", "within 7 days" | UTC vs. local day, and whether day 0 counts. State it. |
 | **Attribution window** | "Which campaign drove the purchase?" | Last touch vs. first touch, and how long after a click still counts. State the rule. |
-| **New vs. existing** | Growth, revenue, engagement trends | Totals can hide that new users are carrying the number while existing users decline. Offer the split. |
-| **Ties and arbitrary picks** | "The top seller", "the most recent" | Return all ties, or state the tiebreaker. Silent LIMIT 1 hides a call. |
+
+#### 3. How is it combined? (aggregation)
+
+| Call | Where it hides | What a strong answer says |
+|---|---|---|
+| **Straight vs. weighted average** | "Average rating by city", "average AOV" | A straight average weights every group equally; a weighted one weights by volume. Pick based on the question: "a typical listing" (straight) vs. "a typical booking" (weighted). |
+| **Average of ratios vs. ratio of sums** | "Average CTR per campaign", "average cancel rate per host" | Small groups with extreme rates (1 of 1 = 100%) swing a straight average. Usually report SUM(numerator)/SUM(denominator), or set a minimum volume. |
+| **Per user vs. per event** | "Average sessions", "average watch time" | Per active user vs. per event vs. per all users are three different numbers. Name the unit. |
+| **Mix shift (Simpson's paradox)** | "Did conversion drop?" across segments or platforms | The total can fall while every segment rises, if traffic moved to a weaker segment. Break it down before concluding. |
+| **Double counting** | Metrics after a one-to-many join | Joining customers to orders repeats customer rows, so sums and counts inflate. Aggregate before joining, or count distinct. |
+
+#### 4. What shape is the data? (distribution)
+
+| Call | Where it hides | What a strong answer says |
+|---|---|---|
+| **Mean vs. median (skew, outliers)** | Revenue, spend, session length, delivery time | One whale or one stuck session distorts the mean. Offer the median, or the mean with and without the outlier. |
+| **Concentration** | B2B revenue, top creators, marketplace supply | A few accounts can be most of the total. Show the share from the top 5 or top 1%, and the rest separately. |
+| **Small samples** | Rates for tiny segments, new markets, a week of data | 100% on 2 users is noise. Give the count beside the rate, or set a minimum size. |
+| **Missing data that isn't random** | Surveys, optional fields, tracking gaps | Who didn't answer is usually different from who did. Say how the gaps could tilt the result. |
+| **Ties and arbitrary picks** | "The top seller", "the most recent" | Return all ties, or state the tiebreaker. A silent LIMIT 1 hides a call. |
+
+#### 5. Compared to what? (comparison)
+
+| Call | Where it hides | What a strong answer says |
+|---|---|---|
+| **No baseline** | "Conversion is 4%", "we got 10k signups" | A number means nothing alone. Compare to last period, a peer group, or a target. |
+| **New vs. existing** | Growth, revenue, engagement trends | Totals can hide that new users carry the number while existing users decline. Offer the split. |
+| **Correlation read as causation** | "Users of feature X retain better" | Engaged users may just use more features. Name the confounder, and suggest an experiment or a fairer comparison. |
+| **Regression to the mean** | "The worst week bounced back after our fix" | Extreme periods drift back toward normal on their own. Compare to a control or a longer baseline. |
+| **Experiment traps** | A/B test readouts | Novelty effects fade, and checking results early inflates false wins. Ask how long it ran and whether the sample size was set in advance. |
+
+**Difficulty:** on easy questions use the lighter calls (which rows count, incomplete periods, ties, no baseline). Save the bigger ones (weighted averages, denominators, unequal exposure, mix shift, causation) for medium and hard.
 
 ### Example of a woven question
 
