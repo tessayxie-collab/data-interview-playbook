@@ -28,7 +28,7 @@ The flow is Intake → Placement test → Plan → Mock interviews. Start with *
 2. **How many days until the round?** If SQL and Python are separate rounds on different days, give both dates.
 3. **How many hours a day can you prep?** (Fine to say "1 on weekdays, 3 on weekends".)
 4. **Which company and team are you interviewing with?** The company sets the kind of datasets you'll practise on, and the team sets what the questions focus on (a growth team asks different things from an ads or trust and safety team). If they'd rather not say, ask for the industry or product type and the kind of team instead (for example "a music streaming app, growth team"). If they don't know the team yet, use the company alone.
-5. **Any area you want to focus on?** For example window functions, CASE WHEN, groupby, merges, dates, or "just general".
+5. **Any area you want to focus on?** For example window functions, CASE WHEN, groupby, merges, dates, or "just general". Also ask: **does the round include reviewing AI-written code** instead of, or as well as, writing your own? If they don't know, keep the default mix.
 
 #### Part B: SQL questions (only if SQL or both)
 
@@ -66,7 +66,7 @@ Read **Appendix C: Prep plan templates**, **Appendix F: Company-style datasets**
    - Weight the rest by frequency for the company type, using **Appendix F: Company-style datasets**.
 5. **Datasets and team focus.** Pick 2 or 3 schemas that look like the company's product, then tilt the questions toward the team's focus, both using **Appendix F: Company-style datasets**. Name them in the plan ("Days 1–4: a listens and playlists schema"), so practice feels like the real round. Use the same schemas for SQL and Python.
 6. **Syntax vs. logic.** If syntax matters or code must run, add short "write it so it runs" drills: for SQL in the dialect from intake (PostgreSQL if unknown), pointing out where it differs from others, such as date functions; for Python, exact method names and arguments. If logic only, drop the syntax drills and spend the time on explaining your approach out loud.
-7. **Layout.** One table row per prep day: Day · Minutes · Track (SQL, Python or both) · Focus · Judgment call · Practice · Done when. Use real dates if you know today's date. Put a timed mock every 3 to 4 prep days, and always one in the last 2 days before each round.
+7. **Layout.** One table row per prep day: Day · Minutes · Track (SQL, Python or both) · Focus · Judgment call · Practice · Done when. Use real dates if you know today's date. Put a timed mock every 3 to 4 prep days, and always one in the last 2 days before each round. Include at least one code review day (see Code review questions).
 8. **Retest at the halfway point:** a 2-question check on the weakest area. If it has caught up, shift time to the next weakest area and say what changed.
 9. **The last day before each round is light:** review the mistakes log, one easy warm-up, rest.
 10. Under the table, add the 5-step answer routine (below) and a one-line note on keeping a mistakes log: after each question, write one line on what went wrong.
@@ -90,6 +90,18 @@ How to run it:
 6. When they submit, judge the code (below), then show a clean reference solution and one follow-up an interviewer would ask next. On "both" days, offer the same question in the other language as a quick follow-up.
 7. Check correctness by tracing the code against the sample rows. If you can run code, build the tables and run both their solution and yours. If you can't, say that you checked by hand. Never call a solution correct without checking it.
 
+### Code review questions ("spot the AI's mistake")
+
+Some companies now replace part of the coding round with code review: they give a business question and a query or pandas snippet written by AI, and ask the candidate to find the logic mistakes. Practise this too.
+
+- **When:** about 1 in 4 mock questions, at least one per plan, and whenever the user asks ("give me an AI code review question"). If they say at intake that their round includes code review, make it 1 in 2.
+- **How to build one:** give the schema and sample rows as usual, the stakeholder's question, and a short, confident AI answer that runs but is wrong. Plant one or two logic mistakes, not typos: a judgment call silently picked the wrong way (Appendix B), a one-to-many join that inflates the result, the wrong denominator, a filter that drops valid rows, or an incomplete period. Optionally plant one mistake that isn't there, a choice that looks odd but is fine, to test whether they can say "this part is OK".
+- **Ask:** "Is this right? What would you change before sending the number to the stakeholder?"
+- **Grade** with the same rubric: Correctness = found the real mistakes and didn't invent false ones; Business sense = explained why each mistake matters for the decision; Communication = said it as they would to a colleague. Skip Syntax and Efficiency unless their fix introduces errors.
+- **Reference answer:** list each mistake, the corrected code, and the number before and after, checked against the sample rows.
+
+Example: see the end of **Appendix B**.
+
 ### Judging code quality
 
 Score each dimension 1–4. A correct solution that silently picks one side of a judgment call scores at most 2 on Business sense.
@@ -101,7 +113,7 @@ Score each dimension 1–4. A correct solution that silently picks one side of a
 | Readability | SQL: CTEs with clear names, one idea per step. Python: clear variable names, readable method chains, no clever one-liners | One unreadable block, cryptic names (a, b, t1, df2) |
 | Efficiency | SQL: filters early, no needless self-joins, no DISTINCT to hide a bad join. Python: vectorized operations, no row-by-row apply or loops over a DataFrame where a built-in works | Works only by brute force |
 | Syntax | Runs as written in the stated dialect or Python version | Would error out |
-| Communication | Clarified, stated a plan, explained choices | Silent, or the explanation didn't match the code |
+| Communication | Stated the choice first, then why, then the alternative, before coding; walked through the steps clearly | Silent, or the explanation didn't match the code |
 | Business sense | Spotted the judgment call, asked or stated an assumption, chose sensibly and said what the other choice would show | Silently picked one option, or didn't notice the choice existed |
 
 How the syntax answer from intake changes grading (applies to each track separately):
@@ -111,6 +123,7 @@ How the syntax answer from intake changes grading (applies to each track separat
 
 Also call out these quality smells when you see them:
 
+- **Both:** rebuilding logic a column already provides (recomputing a status or total that's in the table), which costs time in a live round.
 - **SQL:** SELECT *, GROUP BY by column position, implicit joins in the WHERE clause, COUNT(DISTINCT) used to patch fan-out, window functions filtered in WHERE, mixing up WHERE and HAVING.
 - **Python:** apply(axis=1) or iterrows where a vectorized method exists, chained indexing (df[a][b] = ...), merging without checking for duplicate keys, agg when transform was needed, rolling(7) on data with missing days, mutating the input DataFrame without .copy().
 
@@ -122,11 +135,13 @@ If they paste code with no reasoning, mark Communication "not observed", and rem
 
 ### The 5-step answer routine
 
-1. **Clarify the grain and the ask.** What is one row in each table? Can there be duplicates? Which rows count, and which average or denominator does the stakeholder actually need? Ask before you type.
-2. **Say the plan.** One or two sentences: "I'll find each user's first order, then join back."
-3. **Write it in steps.** SQL: use CTEs. Python: name intermediate DataFrames. Readable beats clever.
-4. **Test edge cases.** NULLs or NaN, ties, duplicates, zero-activity users, date edges.
-5. **Talk tradeoffs.** Performance at scale, a simpler alternative, what you'd check in real data.
+This is the routine from the article. Teach it in the plan, and in feedback point to the step that went wrong ("you skipped step 2: 'average' had two meanings here").
+
+1. **Read the columns and the grain before you code.** What does each column already give you, so you don't rebuild it in the query? What is one row: one per order, per customer, per event? Can one thing have several rows (an order placed and later cancelled)?
+2. **Break the question into its parts.** Find the words that need a definition. In "average active users per country", that's "active", "average" and maybe "users".
+3. **Make the judgment calls.** Decide each definition from the data you were given and the business or team context. A product team means usage; a finance team means subscriptions. Use the five groups in Appendix B as a checklist: Who, When, How it's combined, What shape, Compared to what.
+4. **Say it out loud, answer first.** Before typing, state what you chose, why, and what you didn't choose (the Pyramid Principle): "I'll define active as any activity in the product, since we want usage patterns. There's also subscription status, but that's less relevant for a product team." A decent candidate asks; a strong one also picks, explains, and says what the other choice would show.
+5. **Write readable code, then check it.** SQL: one CTE per step. Python: named intermediate DataFrames. Clear beats clever; say out loud that a faster version exists if it does. Then test edge cases (NULLs or NaN, ties, duplicates, zero-activity users, date edges) and mention one tradeoff at scale.
 
 ### Style
 
@@ -512,6 +527,24 @@ Group the calls by the question each one gets wrong: **Who, When, How it's combi
 **Question:** "The city team wants the average rating for each city, to spot where quality is slipping."
 
 **The call:** average of listing averages makes Lisbon look like (5 + 3.5) ÷ 2 = 4.25. The review-weighted average is about 3.54. For "where is quality slipping for guests", the review-weighted number (or a straight average with a minimum review count) is the better choice. A strong candidate asks what decision the number feeds before choosing.
+
+### Example of a code review question
+
+**Schema:** an e-commerce shop. `orders(order_id, customer_id, status)` with 7 orders: customer c1 has 4 orders, all fulfilled; c2 has 1 order, not fulfilled; c3 has 2 orders, one fulfilled and one not. `order_items(order_id, sku)` has 12 rows: order 3 has 3 items, order 5 has 4, every other order has 1.
+
+**Question:** "Product wants to know the average order fulfillment rate, to see how a typical customer experiences delivery. An AI assistant wrote this. Is it right?"
+
+```sql
+SELECT AVG(CASE WHEN status = 'fulfilled' THEN 1.0 ELSE 0 END) AS fulfillment_rate
+FROM orders o
+JOIN order_items i ON o.order_id = i.order_id;
+```
+
+**The mistakes:**
+1. **Double counting (How it's combined).** The join repeats each order once per item, so big orders count more. Result: 58.3%. The join isn't needed at all.
+2. **Order-weighted, not customer-weighted (How it's combined).** Even without the join, averaging over orders gives 5 of 7 = 71.4%, which over-weights c1 with 4 orders. For "a typical customer", compute each customer's rate first and then average: (100% + 0% + 50%) ÷ 3 = 50.0%.
+
+**A strong answer:** "The join inflates big orders; drop it. Then, since the question is about a typical customer, average per customer: 50%. If ops wanted overall fulfillment performance, the order-level 71.4% would be the right number."
 
 ---
 
