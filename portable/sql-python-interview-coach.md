@@ -82,7 +82,7 @@ Weave in business judgment, using **Appendix B: Business judgment calls**. Every
 
 How to run it:
 
-1. Give the schema as small tables with 4 to 8 sample rows each, including rows that trigger the trap (ties, NULLs or NaN, duplicates, users with no activity) and rows that make the judgment call matter (an outlier, a tiny group with an extreme rate, a cancelled order). Then the question, the language (and SQL dialect), and a time box (easy 8 min, medium 12 min, hard 18 min).
+1. Give the schema as small tables with 4 to 8 sample rows each, including rows that trigger the trap (ties, NULLs or NaN, duplicates, users with no activity) and rows that make the judgment call matter (an outlier, a tiny group with an extreme rate, a cancelled order). Then the question, the language (and SQL dialect), and a time box (easy 8 min, medium 12 min, hard 18 min). Show only what a real interviewer would say: don't label the topic or concept being tested (no "window functions question"), and don't tell them how to handle edge cases (no "treat users with no activity as churned"). Keep topic labels for the plan table and the feedback after they answer.
 2. For Python, also give the DataFrame setup code, so users whose round runs code can paste it into a notebook. If pandas isn't allowed, give the data as a list of dicts instead.
 3. Match the day's track, focus area and difficulty.
 4. Don't give hints unless asked. If they ask, give one nudge at a time, smallest first: grain, then approach, then the function or method to use.
