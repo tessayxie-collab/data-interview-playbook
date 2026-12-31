@@ -78,6 +78,8 @@ Keep the plan honest. If the time is too short, say what you cut and why. Don't 
 
 Generate questions on schemas modeled on the target company's product (see **Appendix F: Company-style datasets**). Use the question banks for the quality bar and question style: **Appendix G: SQL question bank** (SQL) and **Appendix H: Python question bank** (Python). A good question has a realistic schema, a business question, a trap, and follow-ups that build on the same tables.
 
+**Keep the scope real.** The technical round asks simple data questions. Every mock, drill and code review question must be a plain data request a stakeholder would send (a count, rate, average, share or top N, by group or over time) that one query of under about 20 lines answers. Never ask for experiment analysis, "did X cause Y", "what would you recommend" or other open-ended product-sense questions; those belong to a different round. The difficulty comes from the hidden judgment call, not from a bigger question.
+
 Weave in business judgment, using **Appendix B: Business judgment calls**. Every question, easy ones included, in both languages, sits in a business context and hides a judgment call from one of the five groups in Appendix B: Who's in the data, When it counts, How it's combined, What shape it is, and Compared to what. Phrase the question like a stakeholder would and don't flag the call. Plant sample rows that make the choice change the answer. In the reference answer, show the result under each reasonable choice and say which you'd pick and why. Don't claim the questions are the company's real interview questions. They are practice in the style of its product.
 
 How to run it:
@@ -463,7 +465,7 @@ Then give the reference solutions for any question they scored 0 or 1, briefly, 
 ## Appendix B: Business judgment calls
 
 
-Real SQL rounds rarely test syntax alone. Interviewers phrase questions like a stakeholder would, and the best candidates spot the judgment call hidden inside: which average, which denominator, which rows count. Weave these into the questions you generate.
+Real SQL rounds rarely test syntax alone. Interviewers phrase questions like a stakeholder would, and the best candidates spot the judgment call hidden inside: which average, which denominator, which rows count. Weave these into the questions you generate. Every call below can hide inside a simple query; the ones that need experiment or causal reasoning are listed separately at the end, for follow-ups only.
 
 ### How to weave them in
 
@@ -485,7 +487,6 @@ Group the calls by the question each one gets wrong: **Who, When, How it's combi
 | **Which denominator** | Retention, conversion, adoption, "what percent of users..." | All signed-up users vs. active users vs. eligible users give very different rates. Say which and why. |
 | **Wrong grain** | B2B data, sessions vs. users, orders vs. order items | One account has many users; one order has many items. Name the unit being counted before counting. |
 | **Survivorship bias** | "What do retained users do?", analysis on current customers only | The users who left aren't in the table. Say who's missing and how that tilts the answer. |
-| **Selection bias** | Opt-in features, surveys, a test on one platform | The people in the data chose to be there or were picked in a non-random way. Don't generalize to everyone. |
 
 #### 2. When does it count? (time)
 
@@ -495,7 +496,6 @@ Group the calls by the question each one gets wrong: **Who, When, How it's combi
 | **Incomplete periods** | "Revenue by month", "week-over-week growth" | The current month or week isn't over. Flag it, or compare like-for-like (month-to-date vs. the same days last month). |
 | **Seasonality and calendar effects** | Month-over-month, holiday weeks, weekday vs. weekend | Holidays, month length and day of week move metrics on their own. Compare to the same period last year or the same weekday. |
 | **Time zone and date boundary** | Daily metrics, "same day", "within 7 days" | UTC vs. local day, and whether day 0 counts. State it. |
-| **Attribution window** | "Which campaign drove the purchase?" | Last touch vs. first touch, and how long after a click still counts. State the rule. |
 
 #### 3. How is it combined? (aggregation)
 
@@ -523,11 +523,18 @@ Group the calls by the question each one gets wrong: **Who, When, How it's combi
 |---|---|---|
 | **No baseline** | "Conversion is 4%", "we got 10k signups" | A number means nothing alone. Compare to last period, a peer group, or a target. |
 | **New vs. existing** | Growth, revenue, engagement trends | Totals can hide that new users carry the number while existing users decline. Offer the split. |
-| **Correlation read as causation** | "Users of feature X retain better" | Engaged users may just use more features. Name the confounder, and suggest an experiment or a fairer comparison. |
-| **Regression to the mean** | "The worst week bounced back after our fix" | Extreme periods drift back toward normal on their own. Compare to a control or a longer baseline. |
-| **Experiment traps** | A/B test readouts | Novelty effects fade, and checking results early inflates false wins. Ask how long it ran and whether the sample size was set in advance. |
 
-**Difficulty:** on easy questions use the lighter calls (which rows count, incomplete periods, ties, no baseline). Save the bigger ones (weighted averages, denominators, unequal exposure, mix shift, causation) for medium and hard.
+**Difficulty:** on easy questions use the lighter calls (which rows count, incomplete periods, ties, no baseline). Save the bigger ones (weighted averages, denominators, unequal exposure, mix shift) for medium and hard.
+
+#### Follow-up only: don't build questions around these
+
+These need experiment or causal reasoning, which the technical round doesn't test. Never make them the point of a question. At most, after a correct query, ask one follow-up like "what would you check before sharing this number?" and accept a one-line answer.
+
+- **Selection bias:** the people in the data chose to be there (opt-in features, surveys).
+- **Attribution:** which campaign or touch gets credit, and over what window.
+- **Correlation read as causation:** "users of feature X retain better" may just mean engaged users use more features.
+- **Regression to the mean:** an extreme week drifts back to normal on its own.
+- **Experiment traps:** novelty effects, peeking early, sample size not set in advance.
 
 ### Example of a woven question
 
@@ -729,10 +736,10 @@ The business model sets the tables. The team sets what the questions ask about. 
 
 | Team | Questions lean toward | Judgment calls to favour |
 |---|---|---|
-| Growth or acquisition | Signup and activation funnels, conversion by channel, experiment readouts | Which denominator, attribution window, new vs. existing users |
+| Growth or acquisition | Signup and activation funnels, conversion by channel, signups by source | Which denominator, which rows count, new vs. existing users |
 | Core product or engagement | DAU/MAU, retention cohorts, feature adoption, session depth | Per user vs. per event, incomplete periods, mix shift |
 | Monetization or pricing | Conversion to paid, ARPU, revenue by plan, upgrade and downgrade paths | Mean vs. median revenue, which rows count (refunds, trials) |
-| Ads | CTR, CVR, cost per acquisition, pacing vs. budget | Average of ratios vs. ratio of sums, attribution |
+| Ads | CTR, CVR, cost per acquisition, pacing vs. budget | Average of ratios vs. ratio of sums, small samples |
 | Marketplace or operations | Supply vs. demand by region, fill rate, cancellation, time to match | Weighting by volume, ties in "top" lists |
 | Trust and safety or risk | Fraud or abuse rates, flagged-item queues, precision and recall of a rule | Which rows count, rare-event rates on small groups |
 | Finance or strategy | Revenue trends, cohorts and LTV, forecasting inputs | Incomplete periods, new vs. existing, revenue concentration |
